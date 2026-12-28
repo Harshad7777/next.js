@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 122 - Server Components in Next.js
+
+## Key Notes
+
+- **Server Components by Default**: In the Next.js App Router, all components are React Server Components (RSC) by default. They run only on the server and are never bundled into client-side JavaScript.
+- **Server-Only Capabilities**: Server Components can directly use Node.js APIs (like `fs/promises` in `app/page.js` to read `.gitignore`), access databases, and keep sensitive logic/keys off the client. `console.log()` in a Server Component prints in the **terminal**, not the browser console.
+- **Client Components (`"use client"`)**: Add `"use client";` at the top of a file (as in `components/Navbar.js`) when you need browser interactivity, event handlers (`onClick`), or React hooks (`useState`, `useEffect`).
+- **Composing Server & Client Components**: You can import and render a Client Component inside a Server Component (`<Navbar />` inside `app/page.js`).
+
+---
+
+## Project Structure
+
+- `app/page.js` — Server Component that reads `.gitignore` with `fs/promises`, logs on the server, and renders `<Navbar />`.
+- `components/Navbar.js` — Client Component marked with `"use client";`.
+- `data.json` — Sample JSON data file in the project root.
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Open in VS Code & Start the Dev Server
 
-```bash
+```powershell
+cd 122-server-components-in-next.js
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the app.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Starts the development server (`next dev`).
+- `npm run build` — Builds the app for production (`next build`).
+- `npm start` — Runs the built app in production mode (`next start`).
+- `npm run lint` — Runs ESLint (`eslint`).
